@@ -6,6 +6,10 @@
 - 카드 아래에서 스케줄(매일·매주·매월과 시간 범위 또는 하루 종일)을 정합니다.
 - 바탕화면에 위젯을 올리면 지금 스케줄에 해당하는 포스트잇이 나타나고, 여러 장이면 5분 간격으로 번갈아 보입니다.
 
+![바탕화면의 Sticky Cue 위젯](preview-1.png)
+
+![Sticky Cue 편집 앱](preview-2.png)
+
 ## 빌드와 설치
 
 macOS 26 이상, Xcode(명령줄 도구 `swiftc`·`actool`)와 키체인의 Apple Development 인증서가 필요합니다. Xcode 프로젝트는 없습니다.
