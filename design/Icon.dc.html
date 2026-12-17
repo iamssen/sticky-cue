@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Sticky Cue · 앱 아이콘</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#3D3A8C}a:hover{color:#2A2770}
+</style>
+</helmet>
+<div style="width: 1120px; height: 620px; box-sizing: border-box; padding: 56px; display: flex; gap: 56px; background: #ECEAF4; font-family: -apple-system, 'SF Pro Text', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif; color: #1F1C33">
+  <div style="flex: 0 0 auto; width: 508px; height: 508px; border-radius: 28px; background: #B9B6D3; display: grid; place-items: center">
+    <svg role="img" aria-label="Sticky Cue 아이콘" width="440" height="440" viewBox="0 0 1024 1024">
+      <defs>
+        <clipPath id="squircle"><rect x="0" y="0" width="1024" height="1024" rx="232"></rect></clipPath>
+      </defs>
+      <g clip-path="url(#squircle)">
+        <rect width="1024" height="1024" fill="{{bg}}"></rect>
+        <circle cx="200" cy="120" r="420" fill="#FFFFFF" fill-opacity="0.07"></circle>
+        <g transform="rotate(-13 512 512) translate(-46 -34)">
+          <rect x="262" y="262" width="500" height="500" rx="52" fill="#8EDDB8" fill-opacity="0.92"></rect>
+          <rect x="262" y="262" width="500" height="500" rx="52" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="6"></rect>
+        </g>
+        <g transform="rotate(9 512 512) translate(30 -18)">
+          <rect x="262" y="262" width="500" height="500" rx="52" fill="#FF9EC0" fill-opacity="0.94"></rect>
+          <rect x="262" y="262" width="500" height="500" rx="52" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="6"></rect>
+        </g>
+        <g transform="rotate(-3 512 512) translate(0 20)">
+          <rect x="242" y="242" width="540" height="540" rx="56" fill="#1B1640" fill-opacity="0.22" transform="translate(0 18)"></rect>
+          <rect x="242" y="242" width="540" height="540" rx="56" fill="#FFD54F"></rect>
+          <path d="M298 242h428a56 56 0 0 1 56 56v40H242v-40a56 56 0 0 1 56-56z" fill="#F5BF2A"></path>
+          <rect x="242" y="242" width="540" height="540" rx="56" fill="none" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="7"></rect>
+          <g stroke="#A8811A" stroke-opacity="0.55" stroke-width="22" stroke-linecap="round">
+            <path d="M318 426h330"></path>
+            <path d="M318 500h270"></path>
+            <path d="M318 574h170"></path>
+          </g>
+        </g>
+        <circle cx="742" cy="752" r="132" fill="#1B1640" fill-opacity="0.22"></circle>
+        <circle cx="736" cy="738" r="128" fill="#FFFFFF"></circle>
+        <circle cx="736" cy="738" r="96" fill="none" stroke="{{bg}}" stroke-width="20"></circle>
+        <path d="M736 738V676M736 738l44 26" fill="none" stroke="{{bg}}" stroke-width="22" stroke-linecap="round"></path>
+        <circle cx="736" cy="738" r="14" fill="{{bg}}"></circle>
+      </g>
+    </svg>
+  </div>
+
+  <div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 28px">
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <h1 style="margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -0.02em">앱 아이콘</h1>
+      <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #4A4660">겹친 포스트잇 세 장과 시계 표시. 포스트잇이 기본이고, 정해진 때에 나온다는 것을 시계로 덧붙였습니다.</p>
+    </div>
+
+    <div style="display: flex; align-items: flex-end; gap: 28px; padding: 22px 24px; border-radius: 18px; background: #FFFFFF">
+      <sc-for list="{{sizes}}" as="s" hint-placeholder-count="4">
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 8px">
+          <svg aria-hidden="true" width="{{s.px}}" height="{{s.px}}" viewBox="0 0 1024 1024">
+            <rect width="1024" height="1024" rx="232" fill="{{bg}}"></rect>
+            <rect x="216" y="228" width="500" height="500" rx="52" fill="#8EDDB8" transform="rotate(-13 466 478)"></rect>
+            <rect x="292" y="244" width="500" height="500" rx="52" fill="#FF9EC0" transform="rotate(9 542 494)"></rect>
+            <rect x="242" y="262" width="540" height="540" rx="56" fill="#FFD54F" transform="rotate(-3 512 532)"></rect>
+            <circle cx="736" cy="738" r="128" fill="#FFFFFF"></circle>
+            <circle cx="736" cy="738" r="96" fill="none" stroke="{{bg}}" stroke-width="20"></circle>
+            <path d="M736 738V676M736 738l44 26" fill="none" stroke="{{bg}}" stroke-width="22" stroke-linecap="round"></path>
+          </svg>
+          <span style="font-size: 12px; font-weight: 500; color: #4A4660">{{s.label}}</span>
+        </div>
+      </sc-for>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 8px; font-size: 13.5px; line-height: 1.55; color: #2B2840">
+      <p style="margin: 0; font-weight: 700">Icon Composer 레이어 (구현할 때)</p>
+      <ol style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 2px">
+        <li>바탕: 남색 단색. glass 없음</li>
+        <li>뒤 포스트잇(민트)·가운데(분홍): glass, 반투명</li>
+        <li>앞 포스트잇(노랑): glass, 윗단과 줄 세 개</li>
+        <li>시계: 흰 원과 바늘. 가장 위 레이어</li>
+      </ol>
+      <p style="margin: 0; color: #4A4660">여기 그림은 glass 효과 없이 평면으로 그린 모습입니다.</p>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"background":{"editor":"color","options":["#34408A","#2B2F45","#1F6F5C","#8A3A5C"],"default":"#34408A"},"$preview":{"width":1120,"height":620}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      bg: this.props.background ?? '#34408A',
+      sizes: [
+        { px: 128, label: '128' },
+        { px: 64, label: '64' },
+        { px: 32, label: '32' },
+        { px: 16, label: '16' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

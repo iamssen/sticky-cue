@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Sticky Cue · 편집 앱</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#3D3A8C}a:hover{color:#2A2770}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.note-text:focus,.field:focus{outline:none}
+.field:focus{box-shadow:0 0 0 2px #5B4FD6}
+.card:focus-within{box-shadow:inset 0 0 0 1px rgba(255,255,255,.6),0 0 0 2px rgba(255,255,255,.95),0 0 0 5px rgba(91,79,214,.45),0 10px 30px rgba(40,30,80,.18) !important}
+.ghost:hover{background:rgba(255,255,255,.26) !important}
+.seg:hover,.chip:hover{filter:brightness(.95)}
+.icon-btn{border-radius:6px}.icon-btn:hover{background:rgba(255,255,255,.28) !important}
+.note-text::placeholder{color:rgba(42,36,24,.45)}
+</style>
+</helmet>
+<div style="width: 1440px; height: 940px; position: relative; overflow: hidden; background: {{wallBase}}; font-family: -apple-system, 'SF Pro Text', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif; color: #2B2840">
+<div aria-hidden="true" style="position: absolute; left: -90px; top: 380px; width: 460px; height: 460px; border-radius: 50%; background: {{blobA}}; box-shadow: inset 0 0 0 3px {{ring}}"></div>
+<div aria-hidden="true" style="position: absolute; left: 300px; top: -150px; width: 380px; height: 380px; border-radius: 50%; background: {{blobB}}; box-shadow: inset 0 0 0 3px {{ring}}"></div>
+<div aria-hidden="true" style="position: absolute; left: 610px; top: 260px; width: 300px; height: 300px; border-radius: 50%; background: {{blobA}}; box-shadow: inset 0 0 0 3px {{ring}}"></div>
+<div aria-hidden="true" style="position: absolute; left: 860px; top: 520px; width: 520px; height: 520px; border-radius: 50%; background: {{blobB}}; box-shadow: inset 0 0 0 3px {{ring}}"></div>
+<div aria-hidden="true" style="position: absolute; left: 1080px; top: -60px; width: 340px; height: 340px; border-radius: 50%; background: {{blobA}}; box-shadow: inset 0 0 0 3px {{ring}}"></div>
+<div aria-hidden="true" style="position: absolute; left: 180px; top: 120px; width: 160px; height: 160px; border-radius: 50%; background: {{blobB}}; box-shadow: inset 0 0 0 3px {{ring}}"></div>
+
+<div role="application" aria-label="Sticky Cue 창" style="position: absolute; left: 120px; top: 70px; width: 1200px; height: 800px; border-radius: 26px; overflow: hidden; display: flex; flex-direction: column; background: {{glass}}; backdrop-filter: blur(4px) saturate(130%); -webkit-backdrop-filter: blur(4px) saturate(130%); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 0 0 1px rgba(20, 16, 50, 0.18), 0 30px 80px rgba(25, 20, 60, 0.30)">
+
+  <header style="flex: 0 0 auto; height: 60px; box-sizing: border-box; padding: 0 20px 0 22px; display: flex; align-items: center; gap: 14px">
+    <div aria-hidden="true" style="display: flex; gap: 8px">
+      <span style="width: 12px; height: 12px; border-radius: 50%; background: #FF5F57"></span>
+      <span style="width: 12px; height: 12px; border-radius: 50%; background: #FEBC2E"></span>
+      <span style="width: 12px; height: 12px; border-radius: 50%; background: #28C840"></span>
+    </div>
+    <h1 style="margin: 0 0 0 6px; font-size: 15px; font-weight: 700; letter-spacing: -0.01em; color: {{chrome}}">Sticky Cue</h1>
+  </header>
+
+  <main style="flex: 1 1 auto; min-height: 0; overflow: auto; box-sizing: border-box; padding: 8px 52px 40px">
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 32px; row-gap: 28px">
+      <sc-for list="{{notes}}" as="note" hint-placeholder-count="5">
+        <section aria-label="{{note.label}}" style="display: flex; flex-direction: column; gap: 8px">
+          <div style="height: 22px; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 12px; color: {{chrome}}">
+            <span style="display: flex; align-items: center; gap: 5px; font-weight: {{note.statusWeight}}">
+              <sc-if value="{{note.iconOn}}" hint-placeholder-val="{{true}}"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 8s2.4-4.5 6.5-4.5S14.5 8 14.5 8 12.1 12.5 8 12.5 1.5 8 1.5 8z"></path><circle cx="8" cy="8" r="2"></circle></svg></sc-if>
+              <sc-if value="{{note.iconLater}}" hint-placeholder-val="{{false}}"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"></circle><path d="M8 4.8V8l2.2 1.4"></path></svg></sc-if>
+              <sc-if value="{{note.iconRest}}" hint-placeholder-val="{{false}}"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 9.5A5.5 5.5 0 0 1 6.5 3a5.5 5.5 0 1 0 6.5 6.5z"></path></svg></sc-if>
+              <sc-if value="{{note.iconDone}}" hint-placeholder-val="{{false}}"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"></circle><path d="M5.5 8.2l1.7 1.7 3.3-3.6"></path></svg></sc-if>
+              <sc-if value="{{note.iconWarn}}" hint-placeholder-val="{{false}}"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5l6 10.5H2z"></path><path d="M8 6.5v3M8 11.4v.1"></path></svg></sc-if>
+              {{note.status}}
+            </span>
+            <span aria-hidden="true" style="width: 1px; height: 11px; background: rgba(242, 240, 250, 0.45)"></span>
+            <button class="icon-btn" aria-label="포스트잇 삭제" onClick="{{note.remove}}" style="width: 22px; height: 22px; padding: 0; border: none; background: transparent; display: grid; place-items: center; color: {{chrome}}">
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5h11M6 4.5V3h4v1.5M4 4.5l.7 9h6.6l.7-9"></path></svg>
+            </button>
+          </div>
+
+          <div class="card" style="height: 164px; box-sizing: border-box; padding: 18px 20px; display: flex; align-items: center; border-radius: 22px; background: {{note.fill}}; backdrop-filter: blur(22px) saturate(170%); -webkit-backdrop-filter: blur(22px) saturate(170%); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 10px 30px rgba(40, 30, 80, 0.18)">
+            <textarea class="note-text" aria-label="포스트잇 내용" placeholder="여기에 쓰기" value="{{note.text}}" onChange="{{note.onText}}" style="display: block; width: 100%; height: {{note.textHeight}}px; box-sizing: border-box; margin: 0; padding: 0; border: none; background: transparent; resize: none; overflow: hidden; text-align: center; font-size: {{note.fontSize}}px; line-height: 1.3; font-weight: 600; letter-spacing: -0.01em; word-break: keep-all; color: #2A2418"></textarea>
+          </div>
+
+          <div style="box-sizing: border-box; padding: 12px 14px; border-radius: 16px; display: flex; flex-direction: column; gap: 10px; background: rgba(72, 70, 86, 0.55); backdrop-filter: blur(18px) saturate(150%); -webkit-backdrop-filter: blur(18px) saturate(150%); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16); font-size: 12.5px; color: #F2F0FA">
+            <div style="height: 28px; display: flex; align-items: center; justify-content: space-between; gap: 8px">
+              <div role="group" aria-label="반복" style="display: flex; padding: 2px; border-radius: 9px; background: rgba(255, 255, 255, 0.08)">
+                <sc-for list="{{note.repeats}}" as="r" hint-placeholder-count="3">
+                  <button class="seg" aria-pressed="{{r.on}}" onClick="{{r.pick}}" style="height: 24px; padding: 0 12px; border: none; border-radius: 7px; background: {{r.bg}}; box-shadow: {{r.shadow}}; font-size: 12.5px; font-weight: {{r.weight}}; color: {{r.fg}}">{{r.label}}</button>
+                </sc-for>
+              </div>
+              <div role="group" aria-label="색" style="display: flex; gap: 6px">
+                <sc-for list="{{note.colors}}" as="c" hint-placeholder-count="6">
+                  <button aria-label="{{c.name}}" aria-pressed="{{c.on}}" onClick="{{c.pick}}" style="width: 16px; height: 16px; padding: 0; border: none; border-radius: 50%; background: {{c.dot}}; box-shadow: {{c.ring}}"></button>
+                </sc-for>
+              </div>
+            </div>
+
+            <sc-if value="{{note.isWeekly}}" hint-placeholder-val="{{true}}">
+              <div role="group" aria-label="요일" style="height: 28px; display: flex; gap: 5px">
+                <sc-for list="{{note.days}}" as="d" hint-placeholder-count="7">
+                  <button class="chip" aria-label="{{d.full}}" aria-pressed="{{d.on}}" onClick="{{d.pick}}" style="width: 32px; height: 28px; border: none; border-radius: 8px; background: {{d.bg}}; font-size: 12px; font-weight: 600; color: {{d.fg}}">{{d.label}}</button>
+                </sc-for>
+              </div>
+            </sc-if>
+            <sc-if value="{{note.isMonthly}}" hint-placeholder-val="{{false}}">
+              <label style="height: 28px; display: flex; align-items: center; gap: 8px">
+                매월
+                <select class="field" value="{{note.monthDay}}" onChange="{{note.onMonthDay}}" style="height: 26px; padding: 0 6px; border: none; border-radius: 7px; background: rgba(255, 255, 255, 0.1); font-weight: 600">
+                  <sc-for list="{{monthOptions}}" as="o" hint-placeholder-count="32">
+                    <option value="{{o.value}}">{{o.label}}</option>
+                  </sc-for>
+                </select>
+                에 보여 줌
+              </label>
+            </sc-if>
+            <sc-if value="{{note.isDaily}}" hint-placeholder-val="{{false}}">
+              <p style="margin: 0; height: 28px; display: flex; align-items: center; color: rgba(242, 240, 250, 0.5)">매일 같은 시간대에 보여 줌</p>
+            </sc-if>
+
+            <div style="height: 28px; display: flex; align-items: center; gap: 8px">
+              <label style="display: flex; align-items: center; gap: 6px; font-weight: 500">
+                <input type="checkbox" checked="{{note.allDay}}" onChange="{{note.toggleAllDay}}" style="margin: 0; width: 14px; height: 14px; accent-color: #2F7BF6">
+                하루 종일
+              </label>
+              <sc-if value="{{note.timed}}" hint-placeholder-val="{{true}}">
+                <div style="display: flex; align-items: center; gap: 6px; margin-left: 6px">
+                  <input class="field" type="text" inputmode="numeric" aria-label="시작 시각" value="{{note.start}}" onChange="{{note.onStart}}" style="width: 54px; height: 26px; box-sizing: border-box; padding: 0 8px; border: none; border-radius: 7px; background: rgba(255, 255, 255, 0.1); font-weight: 600; font-variant-numeric: tabular-nums; text-align: center">
+                  <span aria-hidden="true" style="color: rgba(242, 240, 250, 0.5)">–</span>
+                  <input class="field" type="text" inputmode="numeric" aria-label="끝 시각" value="{{note.end}}" onChange="{{note.onEnd}}" style="width: 54px; height: 26px; box-sizing: border-box; padding: 0 8px; border: none; border-radius: 7px; background: rgba(255, 255, 255, 0.1); font-weight: 600; font-variant-numeric: tabular-nums; text-align: center">
+                  <sc-if value="{{note.overnight}}" hint-placeholder-val="{{false}}">
+                    <span style="font-size: 11.5px; color: rgba(242, 240, 250, 0.5)">다음 날</span>
+                  </sc-if>
+                </div>
+              </sc-if>
+            </div>
+          </div>
+        </section>
+      </sc-for>
+
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <div style="height: 22px"></div>
+        <button class="ghost" aria-label="새 포스트잇" onClick="{{addNote}}" style="height: 164px; border-radius: 22px; border: 1.5px dashed {{ghostLine}}; background: rgba(255, 255, 255, 0.14); display: grid; place-items: center; color: {{chrome}}">
+          <svg aria-hidden="true" width="30" height="30" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M8 3v10M3 8h10"></path></svg>
+        </button>
+      </div>
+    </div>
+  </main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"wallpaper":{"editor":"enum","options":["밝은 바탕","어두운 바탕"],"default":"밝은 바탕"},"glassAlpha":{"editor":"range","min":0,"max":0.7,"step":0.05,"default":0.35},"$preview":{"width":1440,"height":940}}'>
+const COLORS = {
+  yellow: { name: '노랑', fill: 'rgba(255, 214, 79, 0.80)', dot: '#F5C431' },
+  pink: { name: '분홍', fill: 'rgba(255, 163, 196, 0.80)', dot: '#F27AA6' },
+  green: { name: '초록', fill: 'rgba(150, 224, 160, 0.80)', dot: '#5CC274' },
+  blue: { name: '파랑', fill: 'rgba(140, 196, 255, 0.80)', dot: '#5A9EF0' },
+  purple: { name: '보라', fill: 'rgba(196, 166, 255, 0.80)', dot: '#9C7BF0' },
+  gray: { name: '회색', fill: 'rgba(226, 226, 232, 0.82)', dot: '#A9A9B4' }
+};
+const ORDER = ['yellow', 'pink', 'green', 'blue', 'purple', 'gray'];
+const DAYS = ['일', '월', '화', '수', '목', '금', '토'];
+const REPEATS = [['daily', '매일'], ['weekly', '매주'], ['monthly', '매월']];
+// 디자인의 기준 시각: 12월 17일(목) 오전 10:12
+const NOW = { dow: 4, date: 17, min: 10 * 60 + 12 };
+
+function toMin(s) {
+  const m = /^(\d{1,2}):(\d{2})$/.exec((s || '').trim());
+  return m ? Number(m[1]) * 60 + Number(m[2]) : null;
+}
+
+// 카드 안쪽(304×128)에 들어가는 가장 큰 글자 크기. 한글은 1em, 그 밖의 글자는 0.6em으로 어림합니다.
+const BOX_W = 304, BOX_H = 128, LINE = 1.3;
+function fitText(text) {
+  const lines = (text || '').split('\n');
+  let widest = 1;
+  lines.forEach((line) => {
+    let em = 0;
+    for (const ch of line) em += /[\u1100-\u11FF\u3130-\u318F\uAC00-\uD7AF]/.test(ch) ? 1 : 0.6;
+    widest = Math.max(widest, em);
+  });
+  const size = Math.max(13, Math.min(30, BOX_W / widest, BOX_H / (lines.length * LINE)));
+  const fontSize = Math.floor(size);
+  return { fontSize, textHeight: Math.min(BOX_H, Math.ceil(lines.length * fontSize * LINE)) };
+}
+
+function statusOf(n) {
+  const today = n.repeat === 'daily'
+    || (n.repeat === 'weekly' && n.days.indexOf(NOW.dow) >= 0)
+    || (n.repeat === 'monthly' && Number(n.monthDay) === NOW.date);
+  if (!today) return { text: '오늘은 쉼', on: false, kind: 'rest' };
+  if (n.allDay) return { text: '지금 표시 중', on: true, kind: 'on' };
+  const s = toMin(n.start), e = toMin(n.end);
+  if (s === null || e === null) return { text: '시각을 확인하세요', on: false, kind: 'warn' };
+  const inRange = s < e ? (NOW.min >= s && NOW.min < e) : (NOW.min >= s || NOW.min < e);
+  if (inRange) return { text: '지금 표시 중', on: true, kind: 'on' };
+  if (s > NOW.min) return { text: '오늘 ' + n.start + '부터', on: false, kind: 'later' };
+  return { text: '오늘은 끝남', on: false, kind: 'done' };
+}
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      nextId: 6,
+      notes: [
+        { id: 1, color: 'yellow', text: '물 한 잔 마시고\n어깨 한 번 돌리기', repeat: 'daily', days: [1, 2, 3, 4, 5], monthDay: '1', allDay: false, start: '10:00', end: '18:00' },
+        { id: 2, color: 'blue', text: '스탠드업 전에\n리뷰 요청 온 PR 확인', repeat: 'weekly', days: [1, 2, 3, 4, 5], monthDay: '1', allDay: false, start: '09:00', end: '10:30' },
+        { id: 3, color: 'pink', text: '주간 회고\n· 이번 주에 끝낸 것\n· 다음 주로 넘길 것', repeat: 'weekly', days: [5], monthDay: '1', allDay: false, start: '16:00', end: '19:00' },
+        { id: 4, color: 'green', text: '관리비 자동이체\n통장 잔액 확인', repeat: 'monthly', days: [1, 2, 3, 4, 5], monthDay: '25', allDay: true, start: '09:00', end: '18:00' },
+        { id: 5, color: 'purple', text: '휴대폰은 거실에 두고\n자정 전에 눕기', repeat: 'daily', days: [1, 2, 3, 4, 5], monthDay: '1', allDay: false, start: '22:30', end: '01:00' }
+      ]
+    };
+  }
+
+  update(id, patch) {
+    this.setState({ notes: this.state.notes.map((n) => (n.id === id ? Object.assign({}, n, patch) : n)) });
+  }
+
+  renderVals() {
+    const dark = (this.props.wallpaper ?? '밝은 바탕') === '어두운 바탕';
+    const alpha = this.props.glassAlpha ?? 0.35;
+    const monthOptions = [];
+    for (let i = 1; i <= 31; i += 1) monthOptions.push({ value: String(i), label: i + '일' });
+    monthOptions.push({ value: 'last', label: '말일' });
+
+    const notes = this.state.notes.map((n, index) => {
+      const st = statusOf(n);
+      const s = toMin(n.start), e = toMin(n.end);
+      return {
+        label: '포스트잇 ' + (index + 1),
+        text: n.text,
+        fontSize: fitText(n.text).fontSize,
+        textHeight: fitText(n.text).textHeight,
+        fill: COLORS[n.color].fill,
+        status: st.text,
+        statusWeight: st.on ? 700 : 500,
+        iconOn: st.kind === 'on',
+        iconLater: st.kind === 'later',
+        iconRest: st.kind === 'rest',
+        iconDone: st.kind === 'done',
+        iconWarn: st.kind === 'warn',
+        isDaily: n.repeat === 'daily',
+        isWeekly: n.repeat === 'weekly',
+        isMonthly: n.repeat === 'monthly',
+        monthDay: n.monthDay,
+        allDay: n.allDay,
+        timed: !n.allDay,
+        start: n.start,
+        end: n.end,
+        overnight: s !== null && e !== null && e <= s,
+        repeats: REPEATS.map(([key, label]) => {
+          const on = n.repeat === key;
+          return {
+            label, on,
+            bg: on ? '#2F7BF6' : 'transparent',
+            fg: on ? '#FFFFFF' : 'rgba(242, 240, 250, 0.85)',
+            shadow: on ? '0 1px 2px rgba(0, 0, 0, 0.3)' : 'none',
+            weight: on ? 700 : 500,
+            pick: () => this.update(n.id, { repeat: key })
+          };
+        }),
+        colors: ORDER.map((key) => {
+          const on = n.color === key;
+          return {
+            name: COLORS[key].name, on, dot: COLORS[key].dot,
+            ring: on ? '0 0 0 2px rgba(50, 48, 62, 1), 0 0 0 3.5px rgba(242, 240, 250, 0.6)' : 'inset 0 0 0 1px rgba(0, 0, 0, 0.12)',
+            pick: () => this.update(n.id, { color: key })
+          };
+        }),
+        days: DAYS.map((label, d) => {
+          const on = n.days.indexOf(d) >= 0;
+          return {
+            label, on, full: label + '요일',
+            bg: on ? '#5B4FD6' : 'rgba(255, 255, 255, 0.08)',
+            fg: on ? '#FFFFFF' : 'rgba(255, 255, 255, 0.6)',
+            pick: () => this.update(n.id, { days: on ? n.days.filter((x) => x !== d) : n.days.concat([d]).sort() })
+          };
+        }),
+        onText: (ev) => this.update(n.id, { text: ev.target.value }),
+        onStart: (ev) => this.update(n.id, { start: ev.target.value }),
+        onEnd: (ev) => this.update(n.id, { end: ev.target.value }),
+        onMonthDay: (ev) => this.update(n.id, { monthDay: ev.target.value }),
+        toggleAllDay: () => this.update(n.id, { allDay: !n.allDay }),
+        remove: () => this.setState({ notes: this.state.notes.filter((x) => x.id !== n.id) })
+      };
+    });
+
+    return {
+      notes,
+      monthOptions,
+      wallBase: dark ? '#24223B' : '#B9B6D3',
+      blobA: dark ? 'rgba(150, 140, 230, 0.20)' : 'rgba(255, 255, 255, 0.22)',
+      blobB: dark ? 'rgba(90, 160, 200, 0.22)' : 'rgba(120, 112, 180, 0.28)',
+      ring: dark ? 'rgba(190, 180, 255, 0.30)' : 'rgba(255, 255, 255, 0.45)',
+      // 창은 어둡게 칠한 glass입니다(앱: Clear glass + 검정 35%).
+      glass: 'rgba(0, 0, 0, ' + alpha + ')',
+      // 창이 어두우므로 제목·상태 줄·+ 아이콘은 바탕화면과 상관없이 밝은 색입니다.
+      chrome: '#F2F0FA',
+      ghostLine: 'rgba(255, 255, 255, 0.85)',
+      addNote: () => {
+        const id = this.state.nextId;
+        const color = ORDER[(id - 1) % ORDER.length];
+        this.setState({
+          nextId: id + 1,
+          notes: this.state.notes.concat([{ id, color, text: '', repeat: 'daily', days: [1, 2, 3, 4, 5], monthDay: '1', allDay: true, start: '09:00', end: '18:00' }])
+        });
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>
